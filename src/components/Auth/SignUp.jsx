@@ -215,18 +215,9 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                 }
             });
             if (isEdit) {
-                let response;
-                try {
-                    response = await axios.patch("/profile/edit", payload);
-                } catch (error) {
-                    throw error;
-                }
+                const response = await axios.patch("/profile/edit", payload);
 
-                const updatedUser = response.data?.user ||
-                    response.data?.data || {
-                        ...currentUser,
-                        ...payload,
-                    };
+                const updatedUser = response.data.user;
 
                 dispatch(addUser(updatedUser));
                 setSuccessMsg("Profile updated successfully!");
@@ -245,6 +236,9 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                 const userData = response.data?.user;
 
                 if (userData) {
+                    setSuccessMsg(
+                        "Sign Up Successful, Redirecting you to Login.",
+                    );
                     dispatch(addUser(userData));
                     navigate("/");
                 } else {
@@ -400,8 +394,8 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                             required={true}
                             label={"Year of Birth"}
                             value={formData.yearOfBirth}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
+                            onHandleChange={handleChange}
+                            onHandleBlur={handleBlur}
                             placeholder="2000"
                             max={maxBirthYear}
                             min={new Date().getFullYear() - 100}
