@@ -1,6 +1,7 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router";
 import Body from "./components/Layout/Body";
+import Home from "./components/Layout/Home";
 import LogIn from "./components/Auth/LogIn";
 import SignUp from "./components/Auth/SignUp";
 import LogOut from "./components/Auth/LogOut";
@@ -17,6 +18,7 @@ function App() {
                 <BrowserRouter basename={import.meta.env.BASE_URL}>
                     <Routes>
                         <Route path="/" element={<Body />}>
+                            <Route path="/" element={<Home />} />
                             <Route path="/login" element={<LogIn />} />
                             <Route path="/signup" element={<SignUp />} />
                             <Route path="/logout" element={<LogOut />} />
