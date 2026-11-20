@@ -10,6 +10,9 @@ import appStore from "./utils/appStore";
 import Profile from "./components/Profile/Profile";
 import EditProfile from "./components/Profile/EditProfile";
 import ChangePassword from "./components/Profile/ChangePassword";
+import Connections from "./components/Connections/Connections";
+import Discover from "./components/Connections/Discover";
+import Requests from "./components/Connections/Requests";
 
 function App() {
     return (
@@ -30,6 +33,18 @@ function App() {
                             <Route
                                 path="/profile/change-password"
                                 element={<ChangePassword />}
+                            />
+                            <Route
+                                path="/connections"
+                                element={<Connections />}
+                            />
+                            <Route
+                                path="/connections/discover"
+                                element={<Discover />}
+                            />
+                            <Route
+                                path="/connection/requests"
+                                element={<Requests />}
                             />
                         </Route>
                     </Routes>
