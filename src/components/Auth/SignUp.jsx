@@ -11,9 +11,11 @@ import {
     yearOfBirthValidator,
     genderValidator,
     skillsValidator,
+    taglineValidator,
 } from "../../utils/validators";
 import Password from "../shared/Password";
 import Input from "../shared/Input";
+import { UserPlus, ArrowLeft, AlertCircle, CheckCircle2 } from "lucide-react";
 
 const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
     const navigate = useNavigate();
@@ -40,6 +42,7 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
             ? currentUser.skills.join(", ")
             : currentUser?.skills || "",
         photoUrl: currentUser?.photoUrl || "",
+        tagline: currentUser?.tagline || "",
         about: currentUser?.about || "",
     }));
 
@@ -53,6 +56,7 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
         gender: "",
         skills: "",
         photoUrl: "",
+        tagline: "",
         about: "",
         api: "",
     });
@@ -62,30 +66,20 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
 
     if (isEdit && !currentUser) {
         return (
-            <div className="min-h-[70vh] flex items-center justify-center px-4">
-                <div className="card bg-base-300 w-full max-w-md shadow-xl text-center p-8 border border-base-200">
-                    <div className="flex justify-center mb-4 text-warning">
-                        <svg
-                            className="w-16 h-16"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth="2"
-                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                            />
-                        </svg>
+            <div className="min-h-[70vh] flex items-center justify-center px-4 bg-grid-pattern">
+                <div className="w-full max-w-md rounded-2xl bg-[#111827] border border-slate-800 p-8 shadow-2xl text-center space-y-4">
+                    <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
+                        <AlertCircle className="w-7 h-7" />
                     </div>
-                    <h2 className="text-2xl font-bold mb-2">Access Denied</h2>
-                    <p className="text-base-content/70 mb-6">
+                    <h2 className="text-xl font-bold text-white">
+                        Access Denied
+                    </h2>
+                    <p className="text-sm text-slate-400">
                         You need to be logged in to edit your profile.
                     </p>
                     <Link
                         to="/login"
-                        className="btn btn-primary w-full shadow-md"
+                        className="inline-block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition"
                     >
                         Login Now
                     </Link>
@@ -97,7 +91,6 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
-
         if (errors[name] || errors.api) {
             setErrors((prev) => ({ ...prev, [name]: "", api: "" }));
         }
@@ -139,6 +132,8 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
             validationResult = genderValidator(value);
         } else if (name === "skills" && value.trim()) {
             validationResult = skillsValidator(value);
+        } else if (name === "tagline") {
+            validationResult = taglineValidator(value);
         }
 
         if (validationResult !== true) {
@@ -154,6 +149,7 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
         const yobError = yearOfBirthValidator(formData.yearOfBirth);
         const genderError = genderValidator(formData.gender);
         const skillsError = skillsValidator(formData.skills);
+        const taglineError = taglineValidator(formData.tagline);
 
         let emailError = true;
         let passwordError = true;
@@ -178,6 +174,7 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
             gender: genderError === true ? "" : genderError,
             skills: skillsError === true ? "" : skillsError,
             photoUrl: "",
+            tagline: taglineError === true ? "" : taglineError,
             about: "",
             api: "",
         };
@@ -199,6 +196,7 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                 "skills",
                 "gender",
                 "photoUrl",
+                "tagline",
                 "about",
             ];
             const payload = {};
@@ -216,7 +214,6 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
             });
             if (isEdit) {
                 const response = await axios.patch("/profile/edit", payload);
-
                 const updatedUser = response.data.user;
 
                 dispatch(addUser(updatedUser));
@@ -235,15 +232,13 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                 const response = await axios.post("/auth/signup", payload);
                 const userData = response.data?.user;
 
-                if (userData) {
-                    setSuccessMsg(
-                        "Sign Up Successful, Redirecting you to Login.",
-                    );
-                    dispatch(addUser(userData));
-                    navigate("/");
-                } else {
+                setSuccessMsg(
+                    "Sign Up Successful! Redirecting you to Login...",
+                );
+                dispatch(addUser(userData));
+                setTimeout(() => {
                     navigate("/login");
-                }
+                }, 1200);
             }
         } catch (err) {
             console.error(
@@ -266,133 +261,150 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
     const maxBirthYear = new Date().getFullYear() - 10;
 
     return (
-        <div className="card bg-base-300 w-full max-w-lg shadow-xl mx-auto my-6 border border-base-200">
-            <div className="card-body p-6">
+        <div className="flex-1 flex items-center justify-center px-4 py-12 bg-grid-pattern min-h-[calc(100vh-4rem)]">
+            <div className="w-full max-w-lg rounded-2xl bg-[#111827] border border-slate-800 p-6 sm:p-8 shadow-2xl">
                 {isEdit && (
-                    <Link
-                        to="/profile"
-                        className="btn btn-ghost btn-sm gap-2 self-start text-base-content/70 hover:text-base-content -mt-2 -ml-2"
+                    <button
+                        type="button"
+                        onClick={() => navigate("/profile")}
+                        className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white mb-4 transition-colors"
                     >
-                        <svg
-                            className="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth="2"
-                                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                            />
-                        </svg>
-                        Back to Profile
-                    </Link>
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>Back to Profile</span>
+                    </button>
                 )}
 
-                <h1 className="card-title justify-center text-2xl font-bold">
-                    {isEdit ? "Edit Profile" : "Sign Up"}
-                </h1>
-                <p className="text-center text-xs text-base-content/60 -mt-1">
-                    {isEdit
-                        ? "Update your Dev Connect profile information"
-                        : "Join the Dev Connect developer community"}
-                </p>
+                <div className="text-center mb-6">
+                    <div className="inline-flex w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 items-center justify-center text-indigo-400 mb-3 shadow-lg shadow-indigo-500/10">
+                        <UserPlus className="w-6 h-6" />
+                    </div>
+                    <h1 className="text-2xl font-bold text-white">
+                        {isEdit
+                            ? "Edit Developer Profile"
+                            : "Create Your DevConnect Account"}
+                    </h1>
+                    <p className="text-sm text-slate-400 mt-1">
+                        {isEdit
+                            ? "Customize how your profile card appears across DevConnect."
+                            : "Join thousands of developers collaborating worldwide."}
+                    </p>
+                </div>
 
-                <form
-                    onSubmit={handleSubmit}
-                    className="flex flex-col gap-3 mt-3"
-                >
-                    <div className="flex gap-3">
+                {errors.api && (
+                    <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{errors.api}</span>
+                    </div>
+                )}
+
+                {successMsg && (
+                    <div className="mb-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                        <span>{successMsg}</span>
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* First Name & Last Name */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Input
                             id="firstName"
                             required={true}
                             label="First Name"
-                            placeholder="John"
+                            placeholder="Aarav"
                             value={formData.firstName}
                             onHandleChange={handleChange}
                             onHandleBlur={handleBlur}
                             error={errors.firstName}
+                            className="flex flex-col"
                         />
                         <Input
                             id="lastName"
                             required={true}
                             label="Last Name"
-                            placeholder="Doe"
+                            placeholder="Sharma"
                             value={formData.lastName}
                             onHandleChange={handleChange}
                             onHandleBlur={handleBlur}
                             error={errors.lastName}
+                            className="flex flex-col"
                         />
                     </div>
-                    <div className="flex flex-col">
+
+                    {/* Email */}
+                    <div>
                         <label
-                            className="label label-text font-medium"
+                            className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
                             htmlFor="email"
                         >
-                            Email{" "}
+                            Email Address{" "}
                             {isEdit ? (
-                                <span className="text-xs text-base-content/50 font-normal">
-                                    (Cannot be changed)
+                                <span className="text-[11px] font-mono-code text-slate-500">
+                                    (Read-only)
                                 </span>
                             ) : (
-                                <span className="text-error">*</span>
+                                <span className="text-rose-400">*</span>
                             )}
                         </label>
                         <input
                             id="email"
                             name="emailId"
                             type="email"
+                            required={!isEdit}
                             value={formData.emailId}
                             onChange={handleChange}
                             onBlur={handleBlur}
                             autoComplete="email"
                             disabled={isEdit}
-                            className={`input input-bordered w-full ${
+                            className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors ${
                                 isEdit
-                                    ? "opacity-75 cursor-not-allowed bg-base-200"
-                                    : ""
-                            } ${errors.emailId ? "input-error" : ""}`}
-                            placeholder="john.doe@example.com"
+                                    ? "opacity-60 cursor-not-allowed bg-slate-900 border-slate-800"
+                                    : errors.emailId
+                                      ? "border-rose-500"
+                                      : "border-slate-800"
+                            }`}
+                            placeholder="you@domain.com"
                         />
                         {errors.emailId && (
-                            <span className="text-error text-xs mt-1">
+                            <span className="text-rose-400 text-xs mt-1 block">
                                 {errors.emailId}
                             </span>
                         )}
                     </div>
 
+                    {/* Passwords (only on SignUp) */}
                     {!isEdit && (
-                        <>
+                        <div className="space-y-4">
                             <Password
                                 required={true}
-                                label={"Password"}
+                                label="Password"
                                 id="password"
                                 value={formData.password}
-                                placeholder="Password (e.g. Password@123)"
+                                placeholder="Min. 8 characters"
                                 onHandleChange={handleChange}
                                 onHandleBlur={handleBlur}
                                 error={errors.password}
                             />
                             <Password
                                 required={true}
-                                label={"Re-enter Password"}
+                                label="Confirm Password"
                                 id="re_password"
                                 value={formData.re_password}
-                                placeholder="Re-enter Password (e.g. Password@123)"
+                                placeholder="Re-enter password"
                                 onHandleChange={handleChange}
                                 onHandleBlur={handleBlur}
                                 error={errors.re_password}
                             />
-                        </>
+                        </div>
                     )}
 
-                    <div className="flex gap-3">
+                    {/* Year of Birth & Gender */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Input
                             id="yearOfBirth"
                             name="yearOfBirth"
                             required={true}
-                            label={"Year of Birth"}
+                            label="Year of Birth"
                             value={formData.yearOfBirth}
                             onHandleChange={handleChange}
                             onHandleBlur={handleBlur}
@@ -400,16 +412,17 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                             max={maxBirthYear}
                             min={new Date().getFullYear() - 100}
                             type="number"
-                            info={`Min. ${10} yrs old (${maxBirthYear} or earlier)`}
+                            info={`At least 10 yrs (${maxBirthYear} or earlier)`}
                             error={errors.yearOfBirth}
+                            className="flex flex-col"
                         />
 
-                        <div className="flex flex-col w-1/2">
+                        <div className="flex flex-col">
                             <label
                                 htmlFor="gender"
-                                className="label label-text font-medium"
+                                className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
                             >
-                                Gender<span className="text-error">*</span>
+                                Gender <span className="text-rose-400">*</span>
                             </label>
                             <select
                                 id="gender"
@@ -417,31 +430,34 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                                 value={formData.gender}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
-                                className={`select select-bordered w-full ${
-                                    errors.gender ? "select-error" : ""
+                                className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border text-slate-100 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors ${
+                                    errors.gender
+                                        ? "border-rose-500"
+                                        : "border-slate-800"
                                 }`}
                             >
-                                <option value="">Select One</option>
+                                <option value="">Select gender</option>
                                 <option value="Male">Male</option>
                                 <option value="Female">Female</option>
-                                <option value="Others">Others</option>
+                                <option value="Other">Other</option>
                             </select>
                             {errors.gender && (
-                                <span className="text-error text-xs mt-1">
+                                <span className="text-rose-400 text-xs mt-1 block">
                                     {errors.gender}
                                 </span>
                             )}
                         </div>
                     </div>
 
-                    <div className="flex flex-col">
+                    {/* Skills */}
+                    <div>
                         <label
                             htmlFor="skills"
-                            className="label label-text font-medium"
+                            className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
                         >
                             Skills{" "}
-                            <span className="text-xs text-base-content/60 font-normal">
-                                (comma-separated)
+                            <span className="text-[11px] font-mono-code text-slate-500">
+                                (comma-separated, min 1)
                             </span>
                         </label>
                         <input
@@ -451,23 +467,61 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                             value={formData.skills}
                             onChange={handleChange}
                             onBlur={handleBlur}
-                            placeholder="React, Node.js, MongoDB"
-                            className={`input input-bordered w-full ${
-                                errors.skills ? "input-error" : ""
+                            placeholder="React, Node.js, MongoDB, TypeScript"
+                            className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors ${
+                                errors.skills
+                                    ? "border-rose-500"
+                                    : "border-slate-800"
                             }`}
                         />
                         {errors.skills && (
-                            <span className="text-error text-xs mt-1">
+                            <span className="text-rose-400 text-xs mt-1 block">
                                 {errors.skills}
                             </span>
                         )}
                     </div>
+
+                    {/* Edit fields: tagline, photoUrl & about */}
                     {isEdit && (
-                        <>
-                            <div className="flex flex-col">
+                        <div className="space-y-4">
+                            <div>
+                                <div className="flex items-center justify-between mb-1.5">
+                                    <label
+                                        htmlFor="tagline"
+                                        className="block text-xs font-semibold uppercase tracking-wider text-slate-400"
+                                    >
+                                        Tagline
+                                    </label>
+                                    <span className="text-[11px] font-mono-code text-slate-500">
+                                        {formData.tagline.length}/200
+                                    </span>
+                                </div>
+                                <input
+                                    type="text"
+                                    id="tagline"
+                                    name="tagline"
+                                    maxLength={200}
+                                    value={formData.tagline}
+                                    onChange={handleChange}
+                                    onBlur={handleBlur}
+                                    placeholder="e.g. Full-Stack Node.js & React Engineer building open-source tools"
+                                    className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors ${
+                                        errors.tagline
+                                            ? "border-rose-500"
+                                            : "border-slate-800"
+                                    }`}
+                                />
+                                {errors.tagline && (
+                                    <span className="text-rose-400 text-xs mt-1 block">
+                                        {errors.tagline}
+                                    </span>
+                                )}
+                            </div>
+
+                            <div>
                                 <label
                                     htmlFor="photoUrl"
-                                    className="label label-text font-medium"
+                                    className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
                                 >
                                     Photo URL
                                 </label>
@@ -477,15 +531,15 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                                     name="photoUrl"
                                     value={formData.photoUrl}
                                     onChange={handleChange}
-                                    placeholder="https://example.com/avatar.jpg"
-                                    className="input input-bordered w-full"
+                                    placeholder="https://images.unsplash.com/..."
+                                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-500 text-sm font-mono-code focus:outline-none focus:border-indigo-500"
                                 />
                             </div>
 
-                            <div className="flex flex-col">
+                            <div>
                                 <label
                                     htmlFor="about"
-                                    className="label label-text font-medium"
+                                    className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
                                 >
                                     About (Bio)
                                 </label>
@@ -496,69 +550,39 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                                     onChange={handleChange}
                                     rows="3"
                                     placeholder="Tell the community about your coding journey and interests..."
-                                    className="textarea textarea-bordered w-full"
+                                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500"
                                 ></textarea>
                             </div>
-                        </>
-                    )}
-
-                    {errors.api && (
-                        <div
-                            role="alert"
-                            className="alert alert-error alert-soft text-sm py-2"
-                        >
-                            <span>{errors.api}</span>
                         </div>
                     )}
 
-                    {successMsg && (
-                        <div
-                            role="alert"
-                            className="alert alert-success alert-soft text-sm py-2"
-                        >
-                            <span>{successMsg}</span>
-                        </div>
-                    )}
-
-                    <div className="flex flex-col gap-2 mt-2">
+                    <div className="pt-2">
                         <button
-                            className="btn btn-primary w-full"
                             type="submit"
                             disabled={isLoading}
+                            className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all disabled:opacity-50 cursor-pointer"
                         >
-                            {isLoading ? (
-                                <>
-                                    <span className="loading loading-spinner loading-xs"></span>
-                                    {isEdit
-                                        ? "Saving Changes..."
-                                        : "Creating Account..."}
-                                </>
-                            ) : isEdit ? (
-                                "Save Changes"
-                            ) : (
-                                "Sign Up"
-                            )}
+                            {isLoading
+                                ? isEdit
+                                    ? "Saving Changes..."
+                                    : "Creating Account..."
+                                : isEdit
+                                  ? "Save Changes"
+                                  : "Create Account & Continue"}
                         </button>
-
-                        {isEdit ? (
-                            <Link
-                                to="/profile"
-                                className="btn btn-ghost btn-sm w-full"
-                            >
-                                Cancel
-                            </Link>
-                        ) : (
-                            <p className="mt-2 text-center text-sm">
-                                Already have an account?{" "}
-                                <Link
-                                    to="/login"
-                                    className="link link-primary font-medium"
-                                >
-                                    Login
-                                </Link>
-                            </p>
-                        )}
                     </div>
+
+                    {!isEdit && (
+                        <p className="text-center text-sm text-slate-400 mt-4">
+                            Already have an account?{" "}
+                            <Link
+                                to="/login"
+                                className="text-indigo-400 hover:text-indigo-300 font-semibold"
+                            >
+                                Log In
+                            </Link>
+                        </p>
+                    )}
                 </form>
             </div>
         </div>

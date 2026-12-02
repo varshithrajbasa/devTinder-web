@@ -1,432 +1,211 @@
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
+import {
+    GitBranch,
+    ArrowRight,
+    Compass,
+    Layers,
+    UserCheck,
+    MessageSquareCode,
+    Sparkles,
+} from "lucide-react";
 import ProfileCard from "../shared/ProfileCard";
 
 const Home = () => {
     const user = useSelector((store) => store.user);
 
-    const sampleSkills = [
-        "React",
-        "TypeScript",
-        "Node.js",
-        "Python",
-        "Docker",
-        "GraphQL",
-        "Go",
-        "Tailwind CSS",
-        "Next.js",
-        "MongoDB",
-        "Rust",
-        "Kubernetes",
-    ];
-
     const sampleDeveloper = {
-        firstName: "Dev",
-        lastName: "Jenkins",
+        firstName: "Elena",
+        lastName: "Rostova",
         photoUrl:
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-        age: 27,
+            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80",
+        age: 26,
+        yearOfBirth: 2000,
         gender: "Female",
-        about: "Building scalable distributed systems with Go & React. Looking for open-source contributors and hackathon teammates.",
-        skills: ["React", "Node.js", "Go", "PostgreSQL", "Docker"],
+        tagline: "Backend & Distributed Systems Architect • Node.js & Kafka",
+        about: "Building scalable real-time microservices with Node.js, Kafka & PostgreSQL. Always down for open-source collaboration.",
+        skills: ["Node.js", "Kafka", "PostgreSQL", "Docker", "Redis", "TypeScript"],
         isVerified: true,
     };
 
     return (
-        <div className="w-full max-w-6xl mx-auto px-4 py-8 md:py-12 space-y-16">
-            <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-base-300 via-base-200 to-base-300 border border-base-200 shadow-xl p-8 md:p-14">
-                <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div className="absolute bottom-0 left-0 -mb-10 -ml-10 w-80 h-80 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+        <div className="bg-grid-pattern flex-1 w-full">
+            {/* Hero Section */}
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+                <div className="grid lg:grid-cols-12 gap-12 items-center">
                     <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs md:text-sm font-semibold">
-                            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                            The Global Developer Networking Platform
+                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-mono-code">
+                            <GitBranch className="w-3.5 h-3.5" />
+                            <span>git checkout -b meaningful-connections</span>
                         </div>
 
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
-                            Discover & Connect with{" "}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">
-                                Developers
-                            </span>{" "}
-                            Across the World
+                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                            Match, Collaborate &amp; Ship Code with{" "}
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400">
+                                Fellow Developers.
+                            </span>
                         </h1>
 
-                        <p className="text-base md:text-lg text-base-content/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                            <strong>Dev Connect</strong> is built by developers,
-                            for developers. Break out of your local bubble to
-                            discover talented coders across the globe, explore
-                            their real-world tech stacks, review verified
-                            skills, and send connection requests with a single
-                            click.
+                        <p className="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            <strong className="text-slate-200">DevConnect</strong> is built by developers, for developers. Break out of your local bubble to discover talented coders across the globe, explore their real-world tech stacks, review verified skills, and send connection requests with a single click.
                         </p>
 
-                        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
                             {user ? (
                                 <>
                                     <Link
-                                        to="/profile"
-                                        className="btn btn-primary btn-md md:btn-lg shadow-lg gap-2 w-full sm:w-auto"
+                                        to="/discover"
+                                        className="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-xl shadow-indigo-600/25 flex items-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
                                     >
-                                        <svg
-                                            className="w-5 h-5"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth="2"
-                                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                                            />
-                                        </svg>
-                                        View Your Profile
+                                        <Compass className="w-4 h-4 text-emerald-400" />
+                                        <span>Explore Live Feed</span>
+                                        <ArrowRight className="w-4 h-4" />
                                     </Link>
                                     <Link
-                                        to="/profile/edit"
-                                        className="btn btn-outline btn-md md:btn-lg w-full sm:w-auto"
+                                        to="/profile"
+                                        className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold border border-slate-700 flex items-center gap-2 transition-all"
                                     >
-                                        Update Skills & Bio
+                                        <span>View Your Profile</span>
                                     </Link>
                                 </>
                             ) : (
                                 <>
                                     <Link
                                         to="/signup"
-                                        className="btn btn-primary btn-md md:btn-lg shadow-lg gap-2 w-full sm:w-auto"
+                                        className="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-xl shadow-indigo-600/25 flex items-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
                                     >
-                                        <span>Get Started Free</span>
-                                        <svg
-                                            className="w-5 h-5"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth="2"
-                                                d="M14 5l7 7m0 0l-7 7m7-7H3"
-                                            />
-                                        </svg>
+                                        <span>Create Developer Account</span>
+                                        <ArrowRight className="w-4 h-4" />
                                     </Link>
                                     <Link
                                         to="/login"
-                                        className="btn btn-outline btn-md md:btn-lg w-full sm:w-auto"
+                                        className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold border border-slate-700 flex items-center gap-2 transition-all"
                                     >
-                                        Sign In
+                                        <Compass className="w-4 h-4 text-emerald-400" />
+                                        <span>Explore Live Feed</span>
                                     </Link>
                                 </>
                             )}
                         </div>
 
-                        {/* Social proof / quick summary */}
-                        <div className="pt-4 flex items-center justify-center lg:justify-start gap-6 text-xs text-base-content/60">
-                            <span className="flex items-center gap-1.5">
-                                <svg
-                                    className="w-4 h-4 text-success"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2.5"
-                                        d="M5 13l4 4L19 7"
-                                    />
-                                </svg>
-                                Verified Tech Stacks
-                            </span>
-                            <span className="flex items-center gap-1.5">
-                                <svg
-                                    className="w-4 h-4 text-success"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2.5"
-                                        d="M5 13l4 4L19 7"
-                                    />
-                                </svg>
-                                Direct 1-Click Requests
-                            </span>
-                            <span className="flex items-center gap-1.5">
-                                <svg
-                                    className="w-4 h-4 text-success"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2.5"
-                                        d="M5 13l4 4L19 7"
-                                    />
-                                </svg>
-                                100% Engineer Focused
-                            </span>
+                        {/* Key Metrics */}
+                        <div className="grid grid-cols-3 gap-6 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0 text-left">
+                            <div>
+                                <div className="text-2xl font-bold text-white">12k+</div>
+                                <div className="text-xs text-slate-400 mt-0.5">Active Builders</div>
+                            </div>
+                            <div>
+                                <div className="text-2xl font-bold text-emerald-400">48k+</div>
+                                <div className="text-xs text-slate-400 mt-0.5">Dev Matches</div>
+                            </div>
+                            <div>
+                                <div className="text-2xl font-bold text-indigo-400">&lt;25ms</div>
+                                <div className="text-xs text-slate-400 mt-0.5">Socket Latency</div>
+                            </div>
                         </div>
                     </div>
 
+                    {/* Right Visual: Interactive Profile Preview Card */}
                     <div className="lg:col-span-5 flex justify-center">
-                        <div className="w-full max-w-sm">
-                            <ProfileCard
-                                user={sampleDeveloper}
-                                actionType="connect"
-                            />
+                        <div className="w-full max-w-md">
+                            <ProfileCard user={sampleDeveloper} actionType="connect" />
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section className="space-y-8">
-                <div className="text-center max-w-2xl mx-auto space-y-3">
-                    <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-                        How Dev Connect Works
+            {/* Feature Highlights Grid */}
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+                <div className="text-center max-w-2xl mx-auto mb-12">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono-code bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 mb-3">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Designed For Software Engineers</span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                        Everything You Need to Find Your Next Co-Builder
                     </h2>
-                    <p className="text-base-content/70 text-sm md:text-base">
-                        Connecting with fellow engineers shouldn't require
-                        sending cold emails or navigating corporate recruiter
-                        spam. Here is our streamlined developer-first flow:
+                    <p className="text-slate-400 mt-2 text-sm sm:text-base">
+                        Designed around signal over noise—no endless recruiter spam, just developers building cool software.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="card bg-base-200 border border-base-300 shadow-md hover:shadow-lg transition-all duration-200">
-                        <div className="card-body p-6 space-y-3">
-                            <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-black text-xl mb-1">
+                <div className="grid md:grid-cols-3 gap-6">
+                    <div className="p-6 rounded-2xl bg-[#111827] border border-slate-800 hover:border-indigo-500/40 transition-colors">
+                        <div className="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
+                            <Layers className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-lg font-bold text-white">Stack-Aware Discovery</h3>
+                        <p className="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Browse developer cards tailored by primary tech stack, open-source interests, and years of experience. Swipe or click to express interest.
+                        </p>
+                    </div>
+
+                    <div className="p-6 rounded-2xl bg-[#111827] border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                        <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
+                            <UserCheck className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-lg font-bold text-white">Mutual Connection Requests</h3>
+                        <p className="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Review incoming requests with full profile context before accepting. Keep your developer network curated and high-trust.
+                        </p>
+                    </div>
+
+                    <div className="p-6 rounded-2xl bg-[#111827] border border-slate-800 hover:border-purple-500/40 transition-colors">
+                        <div className="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
+                            <MessageSquareCode className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-lg font-bold text-white">Real-Time Dev Messaging</h3>
+                        <p className="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Instant chat with live presence indicators, unread counters, and inline backtick code formatting for sharing snippets effortlessly.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            {/* How It Works Flow */}
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+                <div className="rounded-3xl bg-[#111827]/70 border border-slate-800 p-8 sm:p-12">
+                    <div className="text-center max-w-2xl mx-auto mb-10">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-white">How DevConnect Works</h2>
+                        <p className="text-slate-400 text-sm mt-2">A clean three-step flow to expand your developer circle.</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8">
+                        <div className="flex gap-4 items-start">
+                            <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center font-mono-code font-bold shrink-0">
                                 01
                             </div>
-                            <h3 className="card-title text-lg font-bold">
-                                Discover Developers
-                            </h3>
-                            <p className="text-sm text-base-content/70 leading-relaxed">
-                                Browse a live feed of software engineers from
-                                across the globe, discover their latest
-                                projects, and explore what they are building.
-                            </p>
+                            <div>
+                                <h4 className="font-bold text-white text-base">Explore Profiles</h4>
+                                <p className="text-sm text-slate-400 mt-1 leading-relaxed">
+                                    Browse active engineers worldwide, filter by skills, and inspect their github contributions and tech stacks.
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div className="card bg-base-200 border border-base-300 shadow-md hover:shadow-lg transition-all duration-200">
-                        <div className="card-body p-6 space-y-3">
-                            <div className="w-12 h-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center font-black text-xl mb-1">
+                        <div className="flex gap-4 items-start">
+                            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-mono-code font-bold shrink-0">
                                 02
                             </div>
-                            <h3 className="card-title text-lg font-bold">
-                                View Tech Stacks & Skills
-                            </h3>
-                            <p className="text-sm text-base-content/70 leading-relaxed">
-                                Each profile clearly showcases the developer's
-                                languages, frameworks, and tools so you can
-                                learn what technology stack they work with.
-                            </p>
+                            <div>
+                                <h4 className="font-bold text-white text-base">Express Interest</h4>
+                                <p className="text-sm text-slate-400 mt-1 leading-relaxed">
+                                    Send a connection request with 1 click. No cold corporate emails or awkward introductions required.
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div className="card bg-base-200 border border-base-300 shadow-md hover:shadow-lg transition-all duration-200">
-                        <div className="card-body p-6 space-y-3">
-                            <div className="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center font-black text-xl mb-1">
+                        <div className="flex gap-4 items-start">
+                            <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center font-mono-code font-bold shrink-0">
                                 03
                             </div>
-                            <h3 className="card-title text-lg font-bold">
-                                Send Connection Requests
-                            </h3>
-                            <p className="text-sm text-base-content/70 leading-relaxed">
-                                Found someone doing inspiring work? Send a
-                                connection request directly. Once connected,
-                                collaborate on code, brainstorm ideas, and build
-                                products together.
-                            </p>
+                            <div>
+                                <h4 className="font-bold text-white text-base">Collaborate &amp; Build</h4>
+                                <p className="text-sm text-slate-400 mt-1 leading-relaxed">
+                                    Once accepted, you are mutual connections. Team up for hackathons, review PRs, and ship side projects together.
+                                </p>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            <section className="space-y-8">
-                <div className="text-center max-w-2xl mx-auto space-y-3">
-                    <span className="badge badge-secondary badge-outline font-semibold px-3 py-2 text-xs">
-                        Why Engineers Choose Us
-                    </span>
-                    <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-                        Built for Genuine Developer Camaraderie
-                    </h2>
-                    <p className="text-base-content/70 text-sm md:text-base">
-                        Traditional professional networks are crowded with sales
-                        pitches and job ads. Dev Connect cuts out the noise to
-                        focus strictly on peer-to-peer engineering connections.
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div className="card bg-base-300 border border-base-200 shadow-sm p-6 space-y-3">
-                        <div className="p-3 w-fit rounded-xl bg-primary/10 text-primary">
-                            <svg
-                                className="w-6 h-6"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth="2"
-                                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
-                                />
-                            </svg>
-                        </div>
-                        <h4 className="font-bold text-base">
-                            Global Community
-                        </h4>
-                        <p className="text-xs text-base-content/70 leading-relaxed">
-                            Connect with developers from North America, Europe,
-                            Asia, Africa, and beyond. Diverse perspectives lead
-                            to better architecture and cleaner code.
-                        </p>
-                    </div>
-
-                    <div className="card bg-base-300 border border-base-200 shadow-sm p-6 space-y-3">
-                        <div className="p-3 w-fit rounded-xl bg-secondary/10 text-secondary">
-                            <svg
-                                className="w-6 h-6"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth="2"
-                                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                                />
-                            </svg>
-                        </div>
-                        <h4 className="font-bold text-base">
-                            Transparent Tech Stacks
-                        </h4>
-                        <p className="text-xs text-base-content/70 leading-relaxed">
-                            Every profile puts the developer's skills,
-                            languages, and tools front and center, giving you
-                            instant insight into their technical interests.
-                        </p>
-                    </div>
-
-                    <div className="card bg-base-300 border border-base-200 shadow-sm p-6 space-y-3">
-                        <div className="p-3 w-fit rounded-xl bg-accent/10 text-accent">
-                            <svg
-                                className="w-6 h-6"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth="2"
-                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                                />
-                            </svg>
-                        </div>
-                        <h4 className="font-bold text-base">
-                            Project Collaboration
-                        </h4>
-                        <p className="text-xs text-base-content/70 leading-relaxed">
-                            Turn shared interests into shipping code. Find
-                            co-founders, open-source maintainers, hackathon
-                            partners, and peers for mock coding interviews.
-                        </p>
-                    </div>
-
-                    <div className="card bg-base-300 border border-base-200 shadow-sm p-6 space-y-3">
-                        <div className="p-3 w-fit rounded-xl bg-info/10 text-info">
-                            <svg
-                                className="w-6 h-6"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth="2"
-                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                                />
-                            </svg>
-                        </div>
-                        <h4 className="font-bold text-base">
-                            Safe & Spam-Free
-                        </h4>
-                        <p className="text-xs text-base-content/70 leading-relaxed">
-                            Only mutual connections can interact. You maintain
-                            full control over who connects with you, keeping
-                            your networking experience authentic and focused.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <section className="card bg-base-200 border border-base-300 p-8 text-center space-y-6">
-                <h3 className="text-xl md:text-2xl font-bold">
-                    Connect Across Every Tech Stack
-                </h3>
-                <p className="text-sm text-base-content/70 max-w-xl mx-auto -mt-2">
-                    Whatever your toolchain or language preference, you'll find
-                    developers sharing the same passion:
-                </p>
-                <div className="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto">
-                    {sampleSkills.map((skill) => (
-                        <span
-                            key={skill}
-                            className="badge badge-lg badge-neutral font-medium px-4 py-3 text-xs md:text-sm hover:badge-primary transition-all cursor-default"
-                        >
-                            #{skill}
-                        </span>
-                    ))}
-                </div>
-            </section>
-
-            <section className="card bg-gradient-to-r from-primary/90 via-secondary/80 to-accent/90 text-primary-content p-8 md:p-12 shadow-2xl text-center space-y-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-black/10 backdrop-blur-[0.5px]"></div>
-                <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-                    <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white">
-                        Ready to Expand Your Developer Circle?
-                    </h2>
-                    <p className="text-white/90 text-sm md:text-base leading-relaxed">
-                        Create your profile in less than 2 minutes, showcase
-                        your tech stack, and start discovering engineers
-                        building the future of software today.
-                    </p>
-                    <div className="pt-2 flex flex-col sm:flex-row justify-center gap-3">
-                        {user ? (
-                            <Link
-                                to="/profile"
-                                className="btn btn-neutral bg-white text-gray-900 hover:bg-gray-100 border-none font-bold shadow-lg"
-                            >
-                                Go to Your Profile
-                            </Link>
-                        ) : (
-                            <>
-                                <Link
-                                    to="/signup"
-                                    className="btn btn-neutral bg-white text-gray-900 hover:bg-gray-100 border-none font-bold shadow-lg"
-                                >
-                                    Join Dev Connect Today
-                                </Link>
-                                <Link
-                                    to="/login"
-                                    className="btn btn-ghost text-white hover:bg-white/10 font-medium"
-                                >
-                                    Already a Member? Sign In
-                                </Link>
-                            </>
-                        )}
                     </div>
                 </div>
             </section>

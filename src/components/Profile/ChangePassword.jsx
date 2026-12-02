@@ -7,6 +7,7 @@ import {
     confirmPasswordValidator,
 } from "../../utils/validators";
 import Password from "../shared/Password";
+import { KeyRound, AlertCircle, CheckCircle2, ArrowLeft } from "lucide-react";
 
 const ChangePassword = () => {
     const user = useSelector((store) => store.user);
@@ -30,30 +31,18 @@ const ChangePassword = () => {
 
     if (!user) {
         return (
-            <div className="min-h-[70vh] flex items-center justify-center px-4">
-                <div className="card bg-base-300 w-full max-w-md shadow-xl text-center p-8 border border-base-200">
-                    <div className="flex justify-center mb-4 text-warning">
-                        <svg
-                            className="w-16 h-16"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth="2"
-                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                            />
-                        </svg>
+            <div className="min-h-[70vh] flex items-center justify-center px-4 bg-grid-pattern">
+                <div className="w-full max-w-md rounded-2xl bg-[#111827] border border-slate-800 p-8 shadow-2xl text-center space-y-4">
+                    <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
+                        <AlertCircle className="w-7 h-7" />
                     </div>
-                    <h2 className="text-2xl font-bold mb-2">Access Denied</h2>
-                    <p className="text-base-content/70 mb-6">
+                    <h2 className="text-xl font-bold text-white">Access Denied</h2>
+                    <p className="text-sm text-slate-400">
                         You must be logged in to change your password.
                     </p>
                     <Link
                         to="/login"
-                        className="btn btn-primary w-full shadow-md"
+                        className="inline-block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition"
                     >
                         Login Now
                     </Link>
@@ -61,6 +50,23 @@ const ChangePassword = () => {
             </div>
         );
     }
+
+    // Password strength computation
+    const getPasswordStrength = (pass) => {
+        if (!pass) return { score: 0, label: "Enter password", color: "bg-slate-700", width: "w-0" };
+        let score = 0;
+        if (pass.length >= 8) score++;
+        if (/[A-Z]/.test(pass)) score++;
+        if (/[0-9]/.test(pass)) score++;
+        if (/[^A-Za-z0-9]/.test(pass)) score++;
+
+        if (score <= 1) return { score, label: "Weak", color: "bg-rose-500", width: "w-1/4" };
+        if (score === 2) return { score, label: "Fair", color: "bg-amber-500", width: "w-2/4" };
+        if (score === 3) return { score, label: "Good", color: "bg-sky-500", width: "w-3/4" };
+        return { score, label: "Strong", color: "bg-emerald-500", width: "w-full" };
+    };
+
+    const strength = getPasswordStrength(formData.newPassword);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -163,13 +169,13 @@ const ChangePassword = () => {
 
             let response;
             try {
-                response = await axios.patch("/profile/password", payload);
+                response = await axios.patch("/profile/password/update", payload);
             } catch (patchErr) {
                 if (
                     patchErr.response?.status === 404 ||
                     patchErr.response?.status === 405
                 ) {
-                    response = await axios.post("/profile/password", payload);
+                    response = await axios.patch("/profile/password", payload);
                 } else {
                     throw patchErr;
                 }
@@ -178,7 +184,7 @@ const ChangePassword = () => {
             const successMsg =
                 response?.data?.message ||
                 (typeof response?.data === "string" ? response?.data : "") ||
-                "Password updated successfully!";
+                "Password updated successfully! Redirecting...";
 
             setSuccessMessage(successMsg);
             setFormData({
@@ -198,7 +204,7 @@ const ChangePassword = () => {
                     ? err.response?.data
                     : "") ||
                 err.message ||
-                "Failed to update password. Please check your current password.";
+                "Failed to update password. Please verify your current password.";
             setErrors((prev) => ({ ...prev, api: apiMessage }));
         } finally {
             setIsLoading(false);
@@ -206,131 +212,99 @@ const ChangePassword = () => {
     };
 
     return (
-        <div className="max-w-md mx-auto px-4 py-8 w-full">
-            <Link
-                to="/profile"
-                className="btn btn-ghost btn-sm gap-2 mb-4 text-base-content/70 hover:text-base-content"
-            >
-                <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                </svg>
-                Back to Profile
-            </Link>
-
-            <div className="card bg-base-300 shadow-xl border border-base-200">
-                <div className="card-body p-6">
-                    <div className="flex flex-col items-center text-center mb-4">
-                        <div className="p-3 bg-primary/10 text-primary rounded-full mb-2">
-                            <svg
-                                className="w-8 h-8"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth="2"
-                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                                />
-                            </svg>
-                        </div>
-                        <h1 className="card-title text-2xl font-bold">
-                            Change Password
-                        </h1>
-                        <p className="text-xs text-base-content/60 mt-1">
-                            Choose a strong, unique password to protect your Dev
-                            Connect account.
+        <div className="flex-1 flex items-center justify-center px-4 py-12 bg-grid-pattern min-h-[calc(100vh-4rem)]">
+            <div className="w-full max-w-md rounded-2xl bg-[#111827] border border-slate-800 p-6 sm:p-8 shadow-2xl">
+                <div className="flex items-center gap-3 mb-6">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <KeyRound className="w-5 h-5" />
+                    </div>
+                    <div>
+                        <h1 className="text-xl font-bold text-white">Change Password</h1>
+                        <p className="text-xs text-slate-400">
+                            Update your account credentials securely.
                         </p>
                     </div>
+                </div>
 
-                    <form
-                        onSubmit={handleSubmit}
-                        className="flex flex-col gap-4"
-                    >
+                {errors.api && (
+                    <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{errors.api}</span>
+                    </div>
+                )}
+
+                {successMessage && (
+                    <div className="mb-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                        <span>{successMessage}</span>
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <Password
+                        required={true}
+                        label="Current Password"
+                        id="currentPassword"
+                        value={formData.currentPassword}
+                        placeholder="Enter current password"
+                        onHandleChange={handleChange}
+                        onHandleBlur={handleBlur}
+                        error={errors.currentPassword}
+                    />
+
+                    <div>
                         <Password
                             required={true}
-                            label={"Current Password"}
-                            id="currentPassword"
-                            value={formData.currentPassword}
-                            placeholder="Enter current password"
-                            onHandleChange={handleChange}
-                            onHandleBlur={handleBlur}
-                            error={errors.currentPassword}
-                        />
-                        <Password
-                            required={true}
-                            label={"New Password"}
+                            label="New Password"
                             id="newPassword"
                             value={formData.newPassword}
-                            placeholder="Enter new strong password"
+                            placeholder="At least 8 characters"
                             onHandleChange={handleChange}
                             onHandleBlur={handleBlur}
                             error={errors.newPassword}
                         />
-                        <Password
-                            required={true}
-                            label={"Confirm New Password"}
-                            id="confirmNewPassword"
-                            value={formData.confirmNewPassword}
-                            placeholder="Re-enter new password"
-                            onHandleChange={handleChange}
-                            onHandleBlur={handleBlur}
-                            error={errors.confirmNewPassword}
-                        />
-
-                        {errors.api && (
-                            <div
-                                role="alert"
-                                className="alert alert-error alert-soft text-sm py-2"
-                            >
-                                <span>{errors.api}</span>
+                        {/* Strength Meter */}
+                        <div className="mt-2">
+                            <div className="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
+                                <div
+                                    className={`h-full ${strength.color} ${strength.width} transition-all duration-300`}
+                                ></div>
                             </div>
-                        )}
-
-                        {successMessage && (
-                            <div
-                                role="alert"
-                                className="alert alert-success alert-soft text-sm py-2"
-                            >
-                                <span>{successMessage}</span>
-                            </div>
-                        )}
-
-                        <div className="flex flex-col gap-2 mt-2">
-                            <button
-                                type="submit"
-                                className="btn btn-primary w-full"
-                                disabled={isLoading}
-                            >
-                                {isLoading ? (
-                                    <>
-                                        <span className="loading loading-spinner loading-xs"></span>
-                                        Updating Password...
-                                    </>
-                                ) : (
-                                    "Update Password"
-                                )}
-                            </button>
-                            <Link
-                                to="/profile"
-                                className="btn btn-ghost btn-sm w-full"
-                            >
-                                Cancel
-                            </Link>
+                            <span className="text-[11px] font-mono-code text-slate-500 mt-1 inline-block">
+                                Strength: {strength.label}
+                            </span>
                         </div>
-                    </form>
-                </div>
+                    </div>
+
+                    <Password
+                        required={true}
+                        label="Confirm New Password"
+                        id="confirmNewPassword"
+                        value={formData.confirmNewPassword}
+                        placeholder="Repeat new password"
+                        onHandleChange={handleChange}
+                        onHandleBlur={handleBlur}
+                        error={errors.confirmNewPassword}
+                    />
+
+                    <div className="pt-2 flex items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={() => navigate("/profile")}
+                            className="flex-1 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-medium text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5"
+                        >
+                            <ArrowLeft className="w-4 h-4" />
+                            <span>Back</span>
+                        </button>
+                        <button
+                            type="submit"
+                            disabled={isLoading}
+                            className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition disabled:opacity-50 cursor-pointer"
+                        >
+                            {isLoading ? "Updating..." : "Update Password"}
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     );

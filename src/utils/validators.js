@@ -87,9 +87,19 @@ const genderValidator = (gender) => {
     if (!gender || gender === "Select One") {
         return "Gender is required.";
     }
-    const validGenders = ["Male", "Female", "Others"];
+    const validGenders = ["Male", "Female", "Other", "Others"];
     if (!validGenders.includes(gender)) {
         return "Please select a valid gender.";
+    }
+    return true;
+};
+
+const taglineValidator = (tagline) => {
+    if (!tagline || !tagline.trim()) {
+        return true;
+    }
+    if (tagline.trim().length > 200) {
+        return "Tagline must be at most 200 characters.";
     }
     return true;
 };
@@ -129,4 +139,5 @@ export {
     ageValidator,
     genderValidator,
     skillsValidator,
+    taglineValidator,
 };

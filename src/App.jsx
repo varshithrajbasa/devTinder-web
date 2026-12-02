@@ -13,42 +13,46 @@ import ChangePassword from "./components/Profile/ChangePassword";
 import Connections from "./components/Connections/Connections";
 import Discover from "./components/Connections/Discover";
 import Requests from "./components/Connections/Requests";
+import Messages from "./components/Messages/Messages";
+import { SocketProvider } from "./context/SocketProvider";
 
 function App() {
     return (
         <>
             <Provider store={appStore}>
-                <BrowserRouter basename={import.meta.env.BASE_URL}>
-                    <Routes>
-                        <Route path="/" element={<Body />}>
-                            <Route path="/" element={<Home />} />
-                            <Route path="/login" element={<LogIn />} />
-                            <Route path="/signup" element={<SignUp />} />
-                            <Route path="/logout" element={<LogOut />} />
-                            <Route path="/profile" element={<Profile />} />
-                            <Route
-                                path="/profile/edit"
-                                element={<EditProfile />}
-                            />
-                            <Route
-                                path="/profile/change-password"
-                                element={<ChangePassword />}
-                            />
-                            <Route
-                                path="/connections"
-                                element={<Connections />}
-                            />
-                            <Route
-                                path="/connections/discover"
-                                element={<Discover />}
-                            />
-                            <Route
-                                path="/connection/requests"
-                                element={<Requests />}
-                            />
-                        </Route>
-                    </Routes>
-                </BrowserRouter>
+                <SocketProvider>
+                    <BrowserRouter basename={import.meta.env.BASE_URL}>
+                        <Routes>
+                            <Route path="/" element={<Body />}>
+                                <Route path="/" element={<Home />} />
+                                <Route path="/login" element={<LogIn />} />
+                                <Route path="/signup" element={<SignUp />} />
+                                <Route path="/logout" element={<LogOut />} />
+                                <Route path="/profile" element={<Profile />} />
+                                <Route
+                                    path="/profile/edit"
+                                    element={<EditProfile />}
+                                />
+                                <Route
+                                    path="/change-password"
+                                    element={<ChangePassword />}
+                                />
+                                <Route
+                                    path="/connections"
+                                    element={<Connections />}
+                                />
+                                <Route path="/discover" element={<Discover />} />
+                                <Route path="/requests" element={<Requests />} />
+                                <Route path="/messages" element={<Messages />} />
+                                <Route
+                                    path="/messages/:targetUserId"
+                                    element={<Messages />}
+                                />
+                                <Route path="*" element={"Not Found"} />
+                            </Route>
+                        </Routes>
+                    </BrowserRouter>
+                </SocketProvider>
             </Provider>
         </>
     );

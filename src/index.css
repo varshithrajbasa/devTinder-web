@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: devconnect --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "devconnect";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-base-100: #0B0F19;
+  --color-base-200: #0F1629;
+  --color-base-300: #1E293B;
+  --color-base-content: #F8FAFC;
+
+  /* Brand & Accents */
+  --color-primary: #4F46E5;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #8B5CF6;
+  --color-secondary-content: #FFFFFF;
+  --color-accent: #10B981;
+  --color-accent-content: #022C22;
+  --color-neutral: #111827;
+  --color-neutral-content: #F8FAFC;
+
+  /* Semantic Status */
+  --color-info: #38BDF8;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #F43F5E;
+
+  /* Border Radius & Depth */
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+:root {
+  --bg-primary: #0B0F19;
+  --bg-surface: #111827;
+  --bg-elevated: #1E293B;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Subtle IDE Grid Pattern */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Card Swipe Transition */
+.swipe-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.swipe-left {
+  transform: translateX(-120%) rotate(-12deg) !important;
+  opacity: 0 !important;
+}
+.swipe-right {
+  transform: translateX(120%) rotate(12deg) !important;
+  opacity: 0 !important;
+}
+
+/* Toast Slide Animation */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.toast-enter {
+  animation: slideUpFade 0.25s ease-out forwards;
+}
+
+@utility glass-navbar {
+  background-color: rgba(15, 22, 41, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+}

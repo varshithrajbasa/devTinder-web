@@ -1,39 +1,33 @@
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
-import ProfileCard from "../shared/ProfileCard";
+import {
+    Edit3,
+    ShieldCheck,
+    Mail,
+    Calendar,
+    AlertCircle,
+    User,
+} from "lucide-react";
 
 const Profile = () => {
     const user = useSelector((store) => store.user);
 
     if (!user) {
         return (
-            <div className="min-h-[70vh] flex items-center justify-center px-4">
-                <div className="card bg-base-300 w-full max-w-md shadow-xl text-center p-8 border border-base-200">
-                    <div className="flex justify-center mb-4 text-warning">
-                        <svg
-                            className="w-16 h-16"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth="2"
-                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                            />
-                        </svg>
+            <div className="min-h-[70vh] flex items-center justify-center px-4 bg-grid-pattern">
+                <div className="w-full max-w-md rounded-2xl bg-[#111827] border border-slate-800 p-8 shadow-2xl text-center space-y-4">
+                    <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
+                        <AlertCircle className="w-7 h-7" />
                     </div>
-                    <h2 className="text-2xl font-bold mb-2">
+                    <h2 className="text-xl font-bold text-white">
                         Profile Unavailable
                     </h2>
-                    <p className="text-base-content/70 mb-6">
-                        You need to be logged in to view your profile and manage
-                        your account.
+                    <p className="text-sm text-slate-400">
+                        You need to be logged in to view your profile and manage your developer account.
                     </p>
                     <Link
                         to="/login"
-                        className="btn btn-primary w-full shadow-md"
+                        className="inline-block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition"
                     >
                         Login Now
                     </Link>
@@ -47,7 +41,8 @@ const Profile = () => {
         lastName = "",
         emailId = "",
         photoUrl = "",
-        gender,
+        gender = "",
+        tagline = "",
         about,
         skills = [],
         createdAt,
@@ -74,332 +69,121 @@ const Profile = () => {
         : "Recently";
 
     return (
-        <div className="max-w-5xl mx-auto px-4 py-8 pb-12 w-full">
-            <div className="card bg-base-300 shadow-xl overflow-hidden border border-base-200 mb-8">
-                <div className="h-36 md:h-48 bg-gradient-to-r from-primary via-secondary to-accent relative">
-                    <div className="absolute inset-0 bg-black/15 backdrop-blur-[1px]"></div>
-                    <div className="absolute top-4 right-4 flex gap-2">
-                        <Link
-                            to="/profile/edit"
-                            className="btn btn-sm btn-neutral bg-base-100/90 text-base-content hover:bg-base-100 border-none shadow-md backdrop-blur-sm"
-                        >
-                            <svg
-                                className="w-4 h-4"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth="2"
-                                    d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
-                                />
-                            </svg>
-                            Edit Profile
-                        </Link>
-                        <Link
-                            to="/profile/change-password"
-                            className="btn btn-sm btn-neutral bg-base-100/90 text-base-content hover:bg-base-100 border-none shadow-md backdrop-blur-sm"
-                        >
-                            <svg
-                                className="w-4 h-4"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth="2"
-                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                                />
-                            </svg>
-                            Change Password
-                        </Link>
-                    </div>
-                </div>
-
-                {/* Profile Header Details */}
-                <div className="card-body pt-0 px-6 pb-6">
-                    <div className="flex flex-col sm:flex-row items-center sm:items-end gap-5 -mt-16 sm:-mt-20 mb-3">
-                        <div className="avatar">
-                            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full ring-4 ring-base-100 shadow-2xl bg-base-200 overflow-hidden">
-                                <img
-                                    src={avatarSrc}
-                                    alt={fullName}
-                                    className="object-cover w-full h-full"
-                                    onError={(e) => {
-                                        e.target.src = fallbackAvatar;
-                                    }}
-                                />
-                            </div>
-                        </div>
-
-                        <div className="flex-1 text-center sm:text-left">
-                            <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                                    {fullName}
-                                </h1>
-                                {user.isVerified && (
-                                    <svg
-                                        width="20px"
-                                        height="20px"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            d="M9 12L11 14L15.5 9.5M17.9012 4.99851C18.1071 5.49653 18.5024 5.8924 19.0001 6.09907L20.7452 6.82198C21.2433 7.02828 21.639 7.42399 21.8453 7.92206C22.0516 8.42012 22.0516 8.97974 21.8453 9.47781L21.1229 11.2218C20.9165 11.7201 20.9162 12.2803 21.1236 12.7783L21.8447 14.5218C21.9469 14.7685 21.9996 15.0329 21.9996 15.2999C21.9997 15.567 21.9471 15.8314 21.8449 16.0781C21.7427 16.3249 21.5929 16.549 21.4041 16.7378C21.2152 16.9266 20.991 17.0764 20.7443 17.1785L19.0004 17.9009C18.5023 18.1068 18.1065 18.5021 17.8998 18.9998L17.1769 20.745C16.9706 21.2431 16.575 21.6388 16.0769 21.8451C15.5789 22.0514 15.0193 22.0514 14.5212 21.8451L12.7773 21.1227C12.2792 20.9169 11.7198 20.9173 11.2221 21.1239L9.47689 21.8458C8.97912 22.0516 8.42001 22.0514 7.92237 21.8453C7.42473 21.6391 7.02925 21.2439 6.82281 20.7464L6.09972 19.0006C5.8938 18.5026 5.49854 18.1067 5.00085 17.9L3.25566 17.1771C2.75783 16.9709 2.36226 16.5754 2.15588 16.0777C1.94951 15.5799 1.94923 15.0205 2.1551 14.5225L2.87746 12.7786C3.08325 12.2805 3.08283 11.7211 2.8763 11.2233L2.15497 9.47678C2.0527 9.2301 2.00004 8.96568 2 8.69863C1.99996 8.43159 2.05253 8.16715 2.15472 7.92043C2.25691 7.67372 2.40671 7.44955 2.59557 7.26075C2.78442 7.07195 3.00862 6.92222 3.25537 6.8201L4.9993 6.09772C5.49687 5.89197 5.89248 5.4972 6.0993 5.00006L6.82218 3.25481C7.02848 2.75674 7.42418 2.36103 7.92222 2.15473C8.42027 1.94842 8.97987 1.94842 9.47792 2.15473L11.2218 2.87712C11.7199 3.08291 12.2793 3.08249 12.7771 2.87595L14.523 2.15585C15.021 1.94966 15.5804 1.9497 16.0784 2.15597C16.5763 2.36223 16.972 2.75783 17.1783 3.25576L17.9014 5.00153L17.9012 4.99851Z"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        />
-                                    </svg>
-                                )}
-                                <div className="flex justify-center sm:justify-start gap-1.5 flex-wrap">
-                                    {age && (
-                                        <span className="badge badge-secondary font-medium">
-                                            {age} yrs
+        <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+            {/* Profile Header Card */}
+            <div className="rounded-2xl bg-[#111827] border border-slate-800 overflow-hidden shadow-xl">
+                <div className="h-32 bg-gradient-to-r from-indigo-900/70 via-purple-900/50 to-slate-900 border-b border-slate-800"></div>
+                <div className="px-6 sm:px-8 pb-8">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-12 mb-6">
+                        <div className="flex items-end gap-4">
+                            <img
+                                src={avatarSrc}
+                                alt={fullName}
+                                className="w-24 h-24 rounded-2xl object-cover border-4 border-[#111827] shadow-lg shrink-0"
+                                onError={(e) => {
+                                    e.target.src = fallbackAvatar;
+                                }}
+                            />
+                            <div className="pb-1">
+                                <div className="flex items-center gap-2.5 flex-wrap">
+                                    <h1 className="text-2xl font-bold text-white">
+                                        {fullName}
+                                    </h1>
+                                    {(age || yearOfBirth) && (
+                                        <span className="px-2.5 py-0.5 rounded-full text-xs font-mono-code bg-slate-800 text-slate-300 border border-slate-700">
+                                            {age ? `${age} yrs` : ""}
+                                            {yearOfBirth ? ` • YOB ${yearOfBirth}` : ""}
                                         </span>
                                     )}
-                                    {gender && (
-                                        <span className="badge badge-outline capitalize font-medium">
-                                            {gender}
-                                        </span>
-                                    )}
+                                    <span className="px-2.5 py-0.5 rounded-full text-xs font-mono-code bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 capitalize">
+                                        {gender || "Other"}
+                                    </span>
                                 </div>
-                            </div>
-                            <p className="text-sm text-base-content/70 mt-1 flex items-center justify-center sm:justify-start gap-1.5">
-                                <svg
-                                    className="w-4 h-4 text-primary"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2"
-                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                                    />
-                                </svg>
-                                {emailId}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Content Layout: 2 Columns on Desktop */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* Left 2 Columns: User Details, Bio & Tech Stack */}
-                <div className="lg:col-span-2 space-y-6">
-                    <div className="card bg-base-300 shadow-md border border-base-200">
-                        <div className="card-body">
-                            <h2 className="card-title text-lg flex items-center gap-2 text-primary">
-                                <svg
-                                    className="w-5 h-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2"
-                                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                                    />
-                                </svg>
-                                About Me
-                            </h2>
-                            <p className="text-base-content/80 text-sm md:text-base leading-relaxed mt-1">
-                                {about?.trim() ? (
-                                    about
+                                {tagline?.trim() ? (
+                                    <p className="text-sm text-indigo-300 font-medium mt-1">
+                                        {tagline}
+                                    </p>
                                 ) : (
-                                    <span className="italic text-base-content/50">
-                                        No bio added yet. Tell the Dev Connect
-                                        community about your tech journey,
-                                        passion projects, and what you're
-                                        building!
-                                    </span>
+                                    <p className="text-xs text-slate-500 italic mt-1">
+                                        No tagline set — add one in Edit Profile
+                                    </p>
                                 )}
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Skills & Tech Stack */}
-                    <div className="card bg-base-300 shadow-md border border-base-200">
-                        <div className="card-body">
-                            <div className="flex items-center justify-between">
-                                <h2 className="card-title text-lg flex items-center gap-2 text-secondary">
-                                    <svg
-                                        className="w-5 h-5"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth="2"
-                                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                                        />
-                                    </svg>
-                                    Skills & Tech Stack
-                                </h2>
-                                <span className="badge badge-neutral badge-sm">
-                                    {skills.length}{" "}
-                                    {skills.length === 1 ? "skill" : "skills"}
-                                </span>
-                            </div>
-
-                            {skills && skills.length > 0 ? (
-                                <div className="flex flex-wrap gap-2 mt-3">
-                                    {skills.map((skill, index) => (
-                                        <span
-                                            key={index}
-                                            className="badge badge-primary badge-outline font-semibold px-3 py-3 text-xs md:text-sm shadow-xs hover:badge-primary transition-all duration-150"
-                                        >
-                                            {skill}
-                                        </span>
-                                    ))}
-                                </div>
-                            ) : (
-                                <p className="italic text-base-content/50 text-sm mt-2">
-                                    No skills added yet. Add skills to get
-                                    discovered by other developers!
-                                </p>
-                            )}
-                        </div>
-                    </div>
-
-                    <div className="card bg-base-300 shadow-md border border-base-200">
-                        <div className="card-body">
-                            <h2 className="card-title text-lg flex items-center gap-2 text-accent">
-                                <svg
-                                    className="w-5 h-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2"
-                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                    />
-                                </svg>
-                                Account Overview
-                            </h2>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
-                                <div className="bg-base-200/60 p-3.5 rounded-xl border border-base-200">
-                                    <span className="text-xs uppercase tracking-wider text-base-content/60 font-semibold">
-                                        First Name
-                                    </span>
-                                    <p className="font-semibold text-base mt-0.5">
-                                        {firstName}
-                                    </p>
-                                </div>
-
-                                <div className="bg-base-200/60 p-3.5 rounded-xl border border-base-200">
-                                    <span className="text-xs uppercase tracking-wider text-base-content/60 font-semibold">
-                                        Last Name
-                                    </span>
-                                    <p className="font-semibold text-base mt-0.5">
-                                        {lastName || (
-                                            <span className="text-base-content/40">
-                                                -
-                                            </span>
-                                        )}
-                                    </p>
-                                </div>
-
-                                <div className="bg-base-200/60 p-3.5 rounded-xl border border-base-200">
-                                    <span className="text-xs uppercase tracking-wider text-base-content/60 font-semibold">
-                                        Gender
-                                    </span>
-                                    <p className="font-semibold text-base capitalize mt-0.5">
-                                        {gender || (
-                                            <span className="text-base-content/40">
-                                                Not specified
-                                            </span>
-                                        )}
-                                    </p>
-                                </div>
-
-                                <div className="bg-base-200/60 p-3.5 rounded-xl border border-base-200">
-                                    <span className="text-xs uppercase tracking-wider text-base-content/60 font-semibold">
-                                        Year of Birth
-                                    </span>
-                                    <p className="font-semibold text-base mt-0.5">
-                                        {yearOfBirth ? (
-                                            `${yearOfBirth}${age ? ` (${age} yrs)` : ""}`
-                                        ) : (
-                                            <span className="text-base-content/40">
-                                                Not specified
-                                            </span>
-                                        )}
-                                    </p>
-                                </div>
-
-                                <div className="bg-base-200/60 p-3.5 rounded-xl border border-base-200">
-                                    <span className="text-xs uppercase tracking-wider text-base-content/60 font-semibold">
-                                        Email
-                                    </span>
-                                    <p className="font-semibold text-sm break-all mt-0.5">
-                                        {emailId}
-                                    </p>
-                                </div>
-
-                                <div className="bg-base-200/60 p-3.5 rounded-xl border border-base-200">
-                                    <span className="text-xs uppercase tracking-wider text-base-content/60 font-semibold">
-                                        Member Since
-                                    </span>
-                                    <p className="font-semibold text-base mt-0.5">
-                                        {formattedDate}
-                                    </p>
-                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                <div className="space-y-4">
-                    <div className="flex items-center justify-between px-1">
-                        <span className="text-sm font-bold uppercase tracking-wider text-base-content/70">
-                            Card Preview
-                        </span>
-                        <span className="badge badge-success badge-sm font-medium">
-                            Live Feed View
-                        </span>
-                    </div>
-                    <div className="aura aura-gold">
-                        <ProfileCard user={user} actionType="preview" />
-                    </div>
-
-                    <div className="text-center">
-                        <Link
-                            to="/profile/edit"
-                            className="btn btn-primary btn-outline btn-sm w-full gap-2 shadow-xs"
-                        >
-                            <svg
-                                className="w-4 h-4"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
+                        <div className="flex flex-wrap items-center gap-2.5">
+                            <Link
+                                to="/profile/edit"
+                                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold flex items-center gap-2 transition-colors shadow-md shadow-indigo-600/20"
                             >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth="2"
-                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                                />
-                            </svg>
-                            Update Profile Details
-                        </Link>
+                                <Edit3 className="w-4 h-4" />
+                                <span>Edit Profile</span>
+                            </Link>
+                            <Link
+                                to="/change-password"
+                                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-sm font-medium flex items-center gap-2 transition-colors"
+                            >
+                                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                                <span>Change Password</span>
+                            </Link>
+                        </div>
+                    </div>
+
+                    {/* Bio & Meta Grid */}
+                    <div className="grid md:grid-cols-3 gap-6 pt-4 border-t border-slate-800/80">
+                        <div className="md:col-span-2 space-y-5">
+                            <div>
+                                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                    About
+                                </h2>
+                                <p className="text-sm text-slate-300 leading-relaxed">
+                                    {about?.trim() ||
+                                        "No bio provided yet. Click 'Edit Profile' to introduce yourself to fellow developers."}
+                                </p>
+                            </div>
+
+                            <div>
+                                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                                    Tech Stack &amp; Skills
+                                </h2>
+                                {skills && skills.length > 0 ? (
+                                    <div className="flex flex-wrap gap-2">
+                                        {skills.map((skill, idx) => (
+                                            <span
+                                                key={idx}
+                                                className="px-3 py-1 rounded-xl text-xs font-mono-code bg-indigo-500/10 text-indigo-300 border border-indigo-500/25"
+                                            >
+                                                {skill}
+                                            </span>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <p className="text-xs text-slate-500">
+                                        No skills added yet.
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Side detail card */}
+                        <div className="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 text-sm h-fit">
+                            <div className="flex items-center gap-2.5 text-slate-300">
+                                <Mail className="w-4 h-4 text-slate-500 shrink-0" />
+                                <span className="truncate">{emailId}</span>
+                            </div>
+                            <div className="flex items-center gap-2.5 text-slate-300">
+                                <User className="w-4 h-4 text-slate-500 shrink-0" />
+                                <span className="capitalize">{gender || "Other"}</span>
+                            </div>
+                            <div className="flex items-center gap-2.5 text-slate-300">
+                                <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
+                                <span>Joined {formattedDate}</span>
+                            </div>
+                            <div className="flex items-center gap-2.5 text-slate-300">
+                                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                                <span className="text-emerald-400 font-medium">Verified Dev</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
