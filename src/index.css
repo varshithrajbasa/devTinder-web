@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: devconnect --default;
+  themes: devmerge --default;
 }
 
 @plugin "daisyui/theme" {
-  name: "devconnect";
+  name: "devmerge";
   default: true;
   prefersdark: true;
   color-scheme: dark;

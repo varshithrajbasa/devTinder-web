@@ -47,7 +47,7 @@ const Home = () => {
                         </h1>
 
                         <p className="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                            <strong className="text-slate-200">DevConnect</strong> is built by developers, for developers. Break out of your local bubble to discover talented coders across the globe, explore their real-world tech stacks, review verified skills, and send connection requests with a single click.
+                            <strong className="text-slate-200">DevMerge</strong> is built by developers, for developers. Break out of your local bubble to discover talented coders across the globe, explore their real-world tech stacks, review verified skills, and send connection requests with a single click.
                         </p>
 
                         <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
@@ -166,7 +166,7 @@ const Home = () => {
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
                 <div className="rounded-3xl bg-[#111827]/70 border border-slate-800 p-8 sm:p-12">
                     <div className="text-center max-w-2xl mx-auto mb-10">
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white">How DevConnect Works</h2>
+                        <h2 className="text-2xl sm:text-3xl font-bold text-white">How DevMerge Works</h2>
                         <p className="text-slate-400 text-sm mt-2">A clean three-step flow to expand your developer circle.</p>
                     </div>
 

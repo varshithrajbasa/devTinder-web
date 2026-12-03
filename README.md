@@ -1,4 +1,4 @@
-# Dev Connect
+# Dev Merge
 
 - Create React + Vite project
 - Remove unanted code

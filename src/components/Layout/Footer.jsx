@@ -8,7 +8,7 @@ const Footer = () => {
                 <div className="flex items-center gap-2">
                     <Code2 className="w-4 h-4 text-indigo-400" />
                     <span>
-                        <strong className="text-slate-200">DevConnect</strong> —
+                        <strong className="text-slate-200">DevMerge</strong> —
                         Built for builders, open-source contributors &amp; pair
                         programmers.
                     </span>

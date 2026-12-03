@@ -281,11 +281,11 @@ const SignUp = ({ isEdit = false, user: propUser = null, onSuccess }) => {
                     <h1 className="text-2xl font-bold text-white">
                         {isEdit
                             ? "Edit Developer Profile"
-                            : "Create Your DevConnect Account"}
+                            : "Create Your DevMerge Account"}
                     </h1>
                     <p className="text-sm text-slate-400 mt-1">
                         {isEdit
-                            ? "Customize how your profile card appears across DevConnect."
+                            ? "Customize how your profile card appears across DevMerge."
                             : "Join thousands of developers collaborating worldwide."}
                     </p>
                 </div>

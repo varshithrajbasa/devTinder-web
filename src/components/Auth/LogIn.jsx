@@ -192,12 +192,12 @@ const LogIn = () => {
                         disabled={isLoading}
                         className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all disabled:opacity-50 cursor-pointer"
                     >
-                        {isLoading ? "Signing in..." : "Log In to DevConnect"}
+                        {isLoading ? "Signing in..." : "Log In to DevMerge"}
                     </button>
                 </form>
 
                 <p className="text-center text-sm text-slate-400 mt-6">
-                    New to DevConnect?{" "}
+                    New to DevMerge?{" "}
                     <Link
                         to="/signup"
                         className="text-indigo-400 hover:text-indigo-300 font-semibold"
