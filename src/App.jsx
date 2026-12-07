@@ -15,6 +15,7 @@ import Discover from "./components/Connections/Discover";
 import Requests from "./components/Connections/Requests";
 import Messages from "./components/Messages/Messages";
 import { SocketProvider } from "./context/SocketProvider";
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
     return (
@@ -54,6 +55,7 @@ function App() {
                     </BrowserRouter>
                 </SocketProvider>
             </Provider>
+            <Analytics />
         </>
     );
 }
