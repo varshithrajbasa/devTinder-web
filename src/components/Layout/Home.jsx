@@ -89,7 +89,7 @@ const Home = () => {
                         </div>
 
                         {/* Key Metrics */}
-                        <div className="grid grid-cols-3 gap-6 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0 text-left">
+                        <div className="grid grid-cols-3 gap-6 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0 text-left hidden">
                             <div>
                                 <div className="text-2xl font-bold text-white">12k+</div>
                                 <div className="text-xs text-slate-400 mt-0.5">Active Builders</div>
