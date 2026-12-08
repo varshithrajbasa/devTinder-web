@@ -176,17 +176,6 @@ const LogIn = () => {
                         )}
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
-                        <label className="inline-flex items-center gap-2 cursor-pointer">
-                            <input
-                                type="checkbox"
-                                defaultChecked
-                                className="rounded bg-slate-950 border-slate-700 text-indigo-600 focus:ring-indigo-500"
-                            />
-                            <span>Keep session active</span>
-                        </label>
-                    </div>
-
                     <button
                         type="submit"
                         disabled={isLoading}
