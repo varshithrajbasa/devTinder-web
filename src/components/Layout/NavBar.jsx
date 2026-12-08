@@ -80,9 +80,7 @@ const NavBar = () => {
                         <span className="font-bold text-lg tracking-tight text-white">
                             Dev<span className="text-indigo-400">Merge</span>
                         </span>
-                        <span className="hidden sm:inline-block ml-1.5 text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
-                            v2.0
-                        </span>
+                        
                     </div>
                 </Link>
 
