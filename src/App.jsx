@@ -14,6 +14,7 @@ import Connections from "./components/Connections/Connections";
 import Discover from "./components/Connections/Discover";
 import Requests from "./components/Connections/Requests";
 import Messages from "./components/Messages/Messages";
+import NotFound from "./components/Layout/NotFound";
 import { SocketProvider } from "./context/SocketProvider";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -49,7 +50,7 @@ function App() {
                                     path="/messages/:targetUserId"
                                     element={<Messages />}
                                 />
-                                <Route path="*" element={"Not Found"} />
+                                <Route path="*" element={<NotFound />} />
                             </Route>
                         </Routes>
                     </BrowserRouter>
